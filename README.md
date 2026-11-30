@@ -7,7 +7,7 @@
 
 这里只做搬运和整理：安装包来自各软件作者的官方发布渠道，自动同步，不修改、不植入任何东西。
 
-最后更新：2026.11.30 04:17
+最后更新：2026.11.30 15:28
 
 ## 下载
 
@@ -23,9 +23,9 @@
 
 | 序号 | 软件名称 | 最新版本 | 下载 |
 | --- | --- | --- | --- |
-| 1 | 潇洒本地包+潇洒本地仓 | 2026.11.29 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261130-xiaosabendibao-xiaosabendicang-20261129) |
-| 2 | 落雪音乐手机版 | 1.9.4 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261129-2348-luoxueyinyueshoujiban-1.9.4) |
-| 3 | i短剧 | 1.6.49-android | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261129-2315-iduanju-1.6.49-android) |
+| 1 | i短剧 | 1.0.0 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261130-1452-iduanju-1.0.0) |
+| 2 | 潇洒本地包+潇洒本地仓 | 2026.11.29 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261130-xiaosabendibao-xiaosabendicang-20261129) |
+| 3 | 落雪音乐手机版 | 1.9.4 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261129-2348-luoxueyinyueshoujiban-1.9.4) |
 | 4 | 默影视 | 5.6.0-beta-202611291527 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261129-2222-moyingshi-5.6.0-beta-202611291527) |
 | 5 | myMusic | 1.1.109 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261129-1935-myMusic-1.1.109) |
 | 6 | HGTV | 1.4.1.1 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261129-1905-HGTV-1.4.1.1) |
