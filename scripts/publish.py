@@ -99,6 +99,47 @@ def asset_dl(a):
     return s or "file"
 
 
+# 上游有时在“检查完成→下载开始”之间替换资产（换版本号、删旧文件），
+# 导致计划里的旧文件名 404。这里按同前缀同后缀找版本号最大的新资产顶上。
+VER_RE = re.compile(r"^(.*?)(\d+(?:\.\d+)+)(.*)$")
+GH_ASSET_RE = re.compile(
+    r"^https://github\.com/([^/]+)/([^/]+)/releases/download/([^/]+)/(.+)$")
+
+
+def _ver_tuple(v):
+    return tuple(int(x) for x in v.split("."))
+
+
+def resolve_asset(url, token):
+    """解析资产 URL 所属 Release，返回同族最新资产；找不到返回 None。"""
+    m = GH_ASSET_RE.match(url)
+    if not m:
+        return None
+    owner, repo, tag, fname = m.groups()
+    tm = VER_RE.match(fname)
+    if not tm:
+        return None
+    pre, old_ver, suf = tm.groups()
+    try:
+        rel = api("GET", f"https://api.github.com/repos/{owner}/{repo}/releases/tags/"
+                         f"{urllib.parse.quote(tag, safe='')}", token)
+    except Exception:
+        return None
+    best = None
+    for a in rel.get("assets") or []:
+        am = VER_RE.match(a.get("name") or "")
+        if not am:
+            continue
+        apre, aver, asuf = am.groups()
+        if apre != pre or asuf != suf or a["name"] == fname:
+            continue
+        if best is None or _ver_tuple(aver) > _ver_tuple(best[0]):
+            best = (aver, a)
+    if not best:
+        return None
+    return old_ver, best[0], best[1]
+
+
 def build_notes(assets):
     lines = [
         "| 发布文件名 | 上游原文件名 | 下载文件名 |",
@@ -154,12 +195,28 @@ def publish(item, repo, dry_run=False):
             print(f"   [dry-run] {asset_dl(a)}")
         return True
 
+    token = os.environ.get("GH_TOKEN", "").strip()
     local, failed = [], []
     for a in assets:
         dl = asset_dl(a)
         dest = os.path.join(DL_DIR, dl)
         print(f"   {dl}")
-        if download(a["url"], dest):
+        ok = download(a["url"], dest)
+        if not ok:
+            rep = resolve_asset(a["url"], token)
+            if rep:
+                old_ver, new_ver, new_asset = rep
+                print(f"    [重试] 上游已换包：{old_ver} -> {new_ver}"
+                      f"（{new_asset['name']}）")
+                a["url"] = new_asset["browser_download_url"]
+                a["src"] = new_asset["name"]
+                a["name"] = (a.get("name") or "").replace(old_ver, new_ver)
+                a["dl"] = (a.get("dl") or "").replace(old_ver, new_ver)
+                dl = asset_dl(a)
+                dest = os.path.join(DL_DIR, dl)
+                print(f"   {dl}")
+                ok = download(a["url"], dest)
+        if ok:
             local.append((a, dest))
         else:
             failed.append(dl)
@@ -172,8 +229,6 @@ def publish(item, repo, dry_run=False):
     notes_file = os.path.join(DL_DIR, "_notes.md")
     with open(notes_file, "w", encoding="utf-8") as f:
         f.write(build_notes(assets))
-
-    token = os.environ.get("GH_TOKEN", "").strip()
 
     if not release_exists(tag, repo):
         if token:
