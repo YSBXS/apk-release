@@ -7,7 +7,7 @@
 
 这里只做搬运和整理：安装包来自各软件作者的官方发布渠道，自动同步，不修改、不植入任何东西。
 
-最后更新：2026.12.11 18:31
+最后更新：2026.12.11 18:35
 
 ## 下载
 
@@ -48,12 +48,12 @@
 | 23 | myHotpot | 1.1.44 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261208-1019-myHotpot-1.1.44) |
 | 24 | mytv | 3.0.0.252 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261208-1017-mytv-3.0.0.252) |
 | 25 | AudioVideoBox | 1.4.2 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261207-1952-AudioVideoBox-1.4.2) |
-| 26 | 唐三影视模块 | 2026.12.06 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261206-1812-tangsanyingshimokuai-2026.12.06) |
-| 27 | 唐三影视 | 5.9.3 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261206-1244-tangsanyingshi-5.9.3) |
-| 28 | 默影视 | 5.6.0-beta-202612051828 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261205-1916-moyingshi-5.6.0-beta-202612051828) |
-| 29 | 白盒 | 20261204-1530 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261204-2137-baihe-20261204-1530) |
-| 30 | 阿圈短剧 | 1.12.41 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261204-2051-aquanduanju-1.12.41) |
-| 31 | WebTV | 5.17.11 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261203-2127-WebTV-5.17.11) |
+| 26 | WebTV | 5.17.12 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261207-1208-WebTV-5.17.12) |
+| 27 | 唐三影视模块 | 2026.12.06 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261206-1812-tangsanyingshimokuai-2026.12.06) |
+| 28 | 唐三影视 | 5.9.3 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261206-1244-tangsanyingshi-5.9.3) |
+| 29 | 默影视 | 5.6.0-beta-202612051828 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261205-1916-moyingshi-5.6.0-beta-202612051828) |
+| 30 | 白盒 | 20261204-1530 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261204-2137-baihe-20261204-1530) |
+| 31 | 阿圈短剧 | 1.12.41 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261204-2051-aquanduanju-1.12.41) |
 | 32 | HGTV | 1.4.1.4 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261203-1333-HGTV-1.4.1.4) |
 | 33 | WebHomeTV | 5.6.0-beta-202612021157 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261202-1210-WebHomeTV-5.6.0-beta-202612021157) |
 | 34 | 短剧之家苹果手机版 | ios-v4.6.139-318-beta | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261201-1840-duanjuzhijiapingguoshoujiban-ios-v4.6.139-318-beta) |
