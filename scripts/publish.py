@@ -150,17 +150,33 @@ def build_notes(assets):
     return "\n".join(lines)
 
 
-def api(method, url, token, data=None, ctype="application/json"):
-    req = urllib.request.Request(url, data=data, method=method, headers={
-        "Authorization": f"Bearer {token}",
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "apk-release",
-        "Content-Type": ctype,
-    })
-    with urllib.request.urlopen(req, timeout=600) as resp:
-        raw = resp.read()
-    return json.loads(raw) if raw else {}
+def api(method, url, token, data=None, ctype="application/json", tries=4):
+    """调用 GitHub API。5xx / 429 和网络中断（连接被重置、超时）都要重试：
+    上传资产时 GitHub 偶发 500、RemoteDisconnected，一次失败不该让整轮发布挂掉。"""
+    last = None
+    for attempt in range(tries):
+        req = urllib.request.Request(url, data=data, method=method, headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "apk-release",
+            "Content-Type": ctype,
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=600) as resp:
+                raw = resp.read()
+            return json.loads(raw) if raw else {}
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code}"
+            if e.code not in (429, 500, 502, 503, 504) or attempt == tries - 1:
+                raise
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+            last = f"{type(e).__name__}: {e}"
+            if attempt == tries - 1:
+                raise
+        delay = min(2 * 3 ** attempt, 20)
+        print(f"    [重试] {method} 接口异常（{last}），{delay}s 后第 {attempt + 2} 次")
+        time.sleep(delay)
 
 
 def get_release(repo, tag, token):
@@ -233,9 +249,16 @@ def publish(item, repo, dry_run=False):
     if not release_exists(tag, repo):
         if token:
             ensure_tag(repo, token, tag, (item.get("published") or "").strip() or now_iso())
-            api("POST", f"https://api.github.com/repos/{repo}/releases", token,
-                json.dumps({"tag_name": tag, "name": title, "body": build_notes(assets),
-                            "make_latest": "false"}, ensure_ascii=False).encode("utf-8"))
+            try:
+                api("POST", f"https://api.github.com/repos/{repo}/releases", token,
+                    json.dumps({"tag_name": tag, "name": title, "body": build_notes(assets),
+                                "make_latest": "false"}, ensure_ascii=False).encode("utf-8"))
+            except urllib.error.HTTPError as e:
+                # 重试时上一次其实已建成功（返回 500 但服务端已写入）：422 已完成，继续传资产
+                if e.code == 422:
+                    print("    release 已存在，跳过创建")
+                else:
+                    raise
         else:
             code, out = run_gh(["release", "create", tag, "--repo", repo,
                                 "--title", title, "--notes-file", notes_file,
@@ -294,15 +317,25 @@ def main():
         code, out = run_gh(["repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"])
         repo = out.strip() if code == 0 else ""
 
-    ok = 0
+    ok, bad = 0, []
     for i, item in enumerate(items):
         if i:
             time.sleep(1.2)      # 相邻 Release 的创建时间错开，页面顺序才稳定
-        print(f"[{i + 1}/{len(items)}] {item.get('release_title') or item.get('tag_name')}")
-        if publish(item, repo, dry_run=args.dry_run):
-            ok += 1
+        name = item.get("release_title") or item.get("tag_name")
+        print(f"[{i + 1}/{len(items)}] {name}")
+        # 单个 Release 失败只跳过它自己，后面的继续发（原来一次异常会中断整轮）
+        try:
+            if publish(item, repo, dry_run=args.dry_run):
+                ok += 1
+            else:
+                bad.append(name)
+        except Exception as e:
+            print(f"    [异常] {type(e).__name__}: {e}")
+            bad.append(name)
 
     print(f"[done] {ok}/{len(items)}")
+    if bad:
+        print("[失败] " + "、".join(bad))
     return 0 if ok == len(items) else 1
 
 
