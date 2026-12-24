@@ -7,7 +7,7 @@
 
 这里只做搬运和整理：安装包来自各软件作者的官方发布渠道，自动同步，不修改、不植入任何东西。
 
-最后更新：2026.12.24 13:49
+最后更新：2026.12.24 21:48
 
 ## 下载
 
@@ -23,39 +23,39 @@
 
 | 序号 | 软件名称 | 最新版本 | 下载 |
 | --- | --- | --- | --- |
-| 1 | 潇洒本地包+潇洒本地仓 | 2026.12.24 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-xiaosabendibao-xiaosabendicang-20261224) |
-| 2 | mytv | 3.1.0.257 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1314-mytv-3.1.0.257) |
-| 3 | MyDouyin | mobile-v0.4.14 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1239-MyDouyin-mobile-v0.4.14) |
-| 4 | 糖葫芦影视 | 1.0.0-2026.12.24.1143 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1143-tanghuluyingshi-1.0.0-2026.12.24.1143) |
-| 5 | 红果短剧桌面版 | 10.2.7 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1106-hongguoduanjuzhuomianban-10.2.7) |
-| 6 | 小果影视XP | 2.1.65-196 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1045-xiaoguoyingshiXP-2.1.65-196) |
-| 7 | myMusic | 1.2.189 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1040-myMusic-1.2.189) |
-| 8 | 糖果 | 2.6.17-311 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-0834-tangguo-2.6.17-311) |
-| 9 | JetStream | 219 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-0210-JetStream-219) |
-| 10 | 唐三影视 | 5.9.9 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-0134-tangsanyingshi-5.9.9) |
-| 11 | 唐三影视模块 | 2026.12.24 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-0129-tangsanyingshimokuai-2026.12.24) |
-| 12 | ApexDrama | 1.10.3 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-0050-ApexDrama-1.10.3) |
-| 13 | HGTV | 1.4.3 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-2103-HGTV-1.4.3) |
-| 14 | myHotpot | 1.2.50 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-1749-myHotpot-1.2.50) |
-| 15 | i短剧 | 1.0.38-release | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-1435-iduanju-1.0.38-release) |
-| 16 | 鸿蒙视界 | 2026.12.154 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-1212-hongmengshijie-2026.12.154) |
-| 17 | myDV | 2.5.64 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-1032-myDV-2.5.64) |
-| 18 | HGhubX | 3.9.3 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-0906-HGhubX-3.9.3) |
-| 19 | myBV | alpha-r1286 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-0858-myBV-alpha-r1286) |
-| 20 | HGhubX TV | 3.9.3 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-0230-HGhubX-TV-3.9.3) |
-| 21 | MisaTV | 1.7.2 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-0146-MisaTV-1.7.2) |
-| 22 | Z影视 | 1.7.33 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261222-2359-Zyingshi-1.7.33) |
-| 23 | GoodBoy | 1.7.6 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261222-1312-GoodBoy-1.7.6) |
-| 24 | WebHomeTV | 5.6.0-beta-202612221051 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261222-1106-WebHomeTV-5.6.0-beta-202612221051) |
-| 25 | AudioVideoBox | 1.4.5 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261222-1034-AudioVideoBox-1.4.5) |
-| 26 | 红果开源播放器 | 1.17.0 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261221-2325-hongguokaiyuanbofangqi-1.17.0) |
-| 27 | 默影视 | 5.6.0-beta-202612211300 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261221-1924-moyingshi-5.6.0-beta-202612211300) |
-| 28 | 阅读 | 3.26.12211456 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261221-1513-yuedu-3.26.12211456) |
-| 29 | 阅读鸿蒙版 | 3.26.12210450 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261221-0546-yueduhongmengban-3.26.12210450) |
-| 30 | PandaTv | 1.2.17 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261221-0220-PandaTv-1.2.17) |
-| 31 | 红果短剧 | 0.9.4-beta.3 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261220-2006-hongguoduanju-0.9.4-beta.3) |
-| 32 | 阿圈短剧 | 1.12.44 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261218-1940-aquanduanju-1.12.44) |
-| 33 | 红果短剧iOS | 0.2.3-beta.1 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261218-1708-hongguoduanjuiOS-0.2.3-beta.1) |
+| 1 | 潇洒本地包+潇洒本地仓 | 2026.12.24.1 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-xiaosabendibao-xiaosabendicang-202612241) |
+| 2 | myMusic | 1.2.191 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-2105-myMusic-1.2.191) |
+| 3 | 糖果 | 2.6.18-312 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-2034-tangguo-2.6.18-312) |
+| 4 | 红果短剧桌面版 | 10.2.9 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-2013-hongguoduanjuzhuomianban-10.2.9) |
+| 5 | 红果短剧 | 0.9.4-beta.4 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1850-hongguoduanju-0.9.4-beta.4) |
+| 6 | 红果短剧iOS | 0.2.3-beta.2 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1849-hongguoduanjuiOS-0.2.3-beta.2) |
+| 7 | 糖葫芦影视 | 1.0.0-2026.12.24.1635 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1635-tanghuluyingshi-1.0.0-2026.12.24.1635) |
+| 8 | GoodBoy | 1.7.7 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1621-GoodBoy-1.7.7) |
+| 9 | MisaTV | 1.7.3 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1404-MisaTV-1.7.3) |
+| 10 | mytv | 3.1.0.257 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1314-mytv-3.1.0.257) |
+| 11 | MyDouyin | mobile-v0.4.14 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1239-MyDouyin-mobile-v0.4.14) |
+| 12 | 小果影视XP | 2.1.65-196 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-1045-xiaoguoyingshiXP-2.1.65-196) |
+| 13 | JetStream | 219 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-0210-JetStream-219) |
+| 14 | 唐三影视 | 5.9.9 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-0134-tangsanyingshi-5.9.9) |
+| 15 | 唐三影视模块 | 2026.12.24 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-0129-tangsanyingshimokuai-2026.12.24) |
+| 16 | ApexDrama | 1.10.3 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261224-0050-ApexDrama-1.10.3) |
+| 17 | HGTV | 1.4.3 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-2103-HGTV-1.4.3) |
+| 18 | myHotpot | 1.2.50 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-1749-myHotpot-1.2.50) |
+| 19 | i短剧 | 1.0.38-release | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-1435-iduanju-1.0.38-release) |
+| 20 | 鸿蒙视界 | 2026.12.154 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-1212-hongmengshijie-2026.12.154) |
+| 21 | myDV | 2.5.64 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-1032-myDV-2.5.64) |
+| 22 | HGhubX | 3.9.3 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-0906-HGhubX-3.9.3) |
+| 23 | myBV | alpha-r1286 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-0858-myBV-alpha-r1286) |
+| 24 | HGhubX TV | 3.9.3 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261223-0230-HGhubX-TV-3.9.3) |
+| 25 | Z影视 | 1.7.33 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261222-2359-Zyingshi-1.7.33) |
+| 26 | WebHomeTV | 5.6.0-beta-202612221051 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261222-1106-WebHomeTV-5.6.0-beta-202612221051) |
+| 27 | AudioVideoBox | 1.4.5 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261222-1034-AudioVideoBox-1.4.5) |
+| 28 | 红果开源播放器 | 1.17.0 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261221-2325-hongguokaiyuanbofangqi-1.17.0) |
+| 29 | 默影视 | 5.6.0-beta-202612211300 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261221-1924-moyingshi-5.6.0-beta-202612211300) |
+| 30 | 阅读 | 3.26.12211456 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261221-1513-yuedu-3.26.12211456) |
+| 31 | 阅读鸿蒙版 | 3.26.12210450 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261221-0546-yueduhongmengban-3.26.12210450) |
+| 32 | PandaTv | 1.2.17 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261221-0220-PandaTv-1.2.17) |
+| 33 | 阿圈短剧 | 1.12.44 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261218-1940-aquanduanju-1.12.44) |
 | 34 | 小果影视 | 小果影视 2.0.7+119 每夜测试版（20261218） | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261218-0410-xiaoguoyingshi-xiaoguoyingshi-2.0.7-119-ban-20261218) |
 | 35 | 红果TV | 0.16.37 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261216-2155-hongguoTV-0.16.37) |
 | 36 | HGhub | 0.0.11 | [点击下载](https://github.com/YSBXS/apk-release/releases/tag/20261214-1822-HGhub-0.0.11) |
