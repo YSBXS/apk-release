@@ -151,8 +151,8 @@ def build_notes(assets):
 
 
 def api(method, url, token, data=None, ctype="application/json", tries=4):
-    """调用 GitHub API。5xx / 429 和网络中断（连接被重置、超时）都要重试：
-    上传资产时 GitHub 偶发 500、RemoteDisconnected，一次失败不该让整轮发布挂掉。"""
+    """调用 GitHub API。5xx / 429 / 次级限流（403 + rate limit）和网络中断
+    （连接被重置、超时）都要重试：一次失败不该让整轮发布挂掉。"""
     last = None
     for attempt in range(tries):
         req = urllib.request.Request(url, data=data, method=method, headers={
@@ -167,9 +167,21 @@ def api(method, url, token, data=None, ctype="application/json", tries=4):
                 raw = resp.read()
             return json.loads(raw) if raw else {}
         except urllib.error.HTTPError as e:
-            last = f"HTTP {e.code}"
-            if e.code not in (429, 500, 502, 503, 504) or attempt == tries - 1:
+            detail = ""
+            try:
+                detail = e.read().decode("utf-8", "ignore")
+            except Exception:
+                pass
+            limited = e.code == 403 and "rate limit" in detail.lower()
+            last = f"HTTP {e.code}" + ("（限流）" if limited else "")
+            if not (e.code in (429, 500, 502, 503, 504) or limited) or attempt == tries - 1:
                 raise
+            if limited:
+                # 次级限流要求冷却，按 60/120/180 秒退避
+                delay = 60 * (attempt + 1)
+                print(f"    [限流] {method} 接口触发次级限流，{delay}s 后再试（第 {attempt + 2} 次）")
+                time.sleep(delay)
+                continue
         except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
             last = f"{type(e).__name__}: {e}"
             if attempt == tries - 1:
@@ -341,6 +353,10 @@ def main():
         except Exception as e:
             print(f"    [异常] {type(e).__name__}: {e}")
             bad.append(name)
+            # 次级限流会对紧接着的请求继续返回 403，整体冷却一下再发下一个
+            if isinstance(e, urllib.error.HTTPError) and e.code in (403, 429):
+                print("    [限流] 冷却 90s 后继续")
+                time.sleep(90)
 
     print(f"[done] {ok}/{len(items)}")
     if bad:
