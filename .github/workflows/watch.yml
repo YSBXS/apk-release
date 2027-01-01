@@ -51,7 +51,7 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/scripts
         run: python "$RUNNER_TEMP/private-watch/scripts/check_updates.py" --dry-run
 
-      - name: 检查上游并直接在本仓库发布
+      - name: 检查上游并推送到本仓库
         # 个别 Release 失败不中断后续步骤：状态照常回写，下一轮会自动补发
         if: ${{ github.event.inputs.dry_run != 'true' }}
         continue-on-error: true
@@ -60,7 +60,6 @@ jobs:
           PUBLIC_REPO: ${{ github.repository }}
           PUBLIC_REPO_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}
-          PUBLISH_INLINE: '1'
           FORCE: ${{ github.event.inputs.force == 'true' && '1' || '' }}
         run: python "$RUNNER_TEMP/private-watch/scripts/check_updates.py"
 
