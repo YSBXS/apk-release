@@ -1,0 +1,100 @@
+name: 检查上游更新（私有仓库额度用完后改在本仓库运行）
+
+# 私有仓库 apk-watch 负责放项目清单与状态，但它的 Actions 额度已用完。
+# 这个工作流在公开仓库的 runner 上跑，运行时用 PRIVATE_REPO_TOKEN 临时拉取私有仓库的
+# 脚本与状态到 runner 临时目录（不进版本库、不提交到本仓库），检查完直接在本仓库建 Release，
+# 最后把状态与版本快照回写到私有仓库。私有仓库内容不会出现在本仓库的任何提交里。
+on:
+  # 每 3 小时一次：UTC 00/03/06/09/12/15/18/21，即北京时间 08/11/14/17/20/23/次日 02/05
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '强制重推（忽略已记录版本，所有启用项目各发最新一版）'
+        type: boolean
+        default: false
+      dry_run:
+        description: '只检查不发布（打印计划后结束，不回写状态）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      PRIVATE_REPO: ${{ vars.PRIVATE_REPO || 'YSBXS/apk-watch' }}
+      PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+    steps:
+      - name: 拉取本仓库
+        uses: actions/checkout@v5
+
+      - name: 准备 Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: 临时拉取私有仓库的脚本与状态
+        run: python scripts/private_sync.py fetch --dest "$RUNNER_TEMP/private-watch"
+
+      - name: 只检查（打印计划，不发布）
+        if: ${{ github.event.inputs.dry_run == 'true' }}
+        env:
+          PYTHONPATH: ${{ github.workspace }}/scripts
+        run: python "$RUNNER_TEMP/private-watch/scripts/check_updates.py" --dry-run
+
+      - name: 检查上游并推送到本仓库
+        # 个别 Release 失败不中断后续步骤：状态照常回写，下一轮会自动补发
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        continue-on-error: true
+        env:
+          PYTHONPATH: ${{ github.workspace }}/scripts
+          PUBLIC_REPO: ${{ github.repository }}
+          PUBLIC_REPO_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ github.event.inputs.force == 'true' && '1' || '' }}
+        run: python "$RUNNER_TEMP/private-watch/scripts/check_updates.py"
+
+      - name: 生成私有仓库的应用列表
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        continue-on-error: true
+        run: python "$RUNNER_TEMP/private-watch/scripts/gen_readme.py"
+
+      - name: 状态与版本快照回写私有仓库
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: python scripts/private_sync.py push --src "$RUNNER_TEMP/private-watch"
+
+      - name: 更新本仓库 README 下载列表
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/update_readme.py
+          git add README.md
+          if git diff --staged --quiet; then
+            echo "README 无变化，无需提交"
+            exit 0
+          fi
+          git commit -m "docs: 更新软件列表 $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3; do
+            git pull --rebase origin main || true
+            if git push origin HEAD:main; then
+              echo "README 已更新"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "README 推送失败"
+          exit 1
